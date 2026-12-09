@@ -105,9 +105,17 @@ map.on('load', () => {
     'top-right'
   )
 
-  afficherEvenements(map).catch((erreur) => {
-    console.error('Erreur lors du chargement des événements :', erreur)
-  })
+  afficherEvenements(map)
+    .then((elements) => {
+      const titre = document.getElementById('menu-titre-grand')
+      if (!titre) return
+
+      const nombre = elements.length
+      titre.textContent = `${nombre} écoute${nombre > 1 ? 's' : ''} collective${nombre > 1 ? 's' : ''}`
+    })
+    .catch((erreur) => {
+      console.error('Erreur lors du chargement des événements :', erreur)
+    })
 
   demarrerCompteARebours()
 })
